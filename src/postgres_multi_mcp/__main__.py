@@ -1,14 +1,8 @@
-import asyncio
-from .server import create_server, _startup, _shutdown
+from .server import mcp
 
 
 def main() -> None:
-    server = create_server()
-    asyncio.run(_startup())
-    try:
-        server.run()
-    finally:
-        asyncio.run(_shutdown())
+    mcp.run(transport="stdio")
 
 
 if __name__ == "__main__":
